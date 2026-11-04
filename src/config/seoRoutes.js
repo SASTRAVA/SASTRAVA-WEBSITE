@@ -7,16 +7,17 @@ import { learningDomainGroups, edutechInstagramUrl, allLearningDomains } from '.
 import { researchBlueprints } from './researchBlueprints.js';
 
 const organizationName = 'SASTRAVA';
-const defaultDescription = 'Grow with SASTRAVA in Tadepalli, Vijayawada and across India. Business consulting, SEO, AI automation, software and authorized security reviews.';
+const defaultDescription = 'AI automation and business consulting for Tadepalli and Vijayawada, with software, security, marketing, and digital learning support across India.';
 
 export const seoRoutes = {
   '/': {
-    title: 'Business Consultant & SEO Agency in Tadepalli | SASTRAVA',
-    ogTitle: 'Business Consulting, SEO & AI Automation | SASTRAVA',
+    lastModified: '2026-11-04',
+    title: 'Business Consultant & AI Automation in Tadepalli | SASTRAVA',
+    ogTitle: 'AI Automation for Local Businesses | SASTRAVA',
     ogImage: '/images/sastrava-social-card.png',
-    ogImageAlt: 'SASTRAVA business consulting and digital growth in Tadepalli, Andhra Pradesh',
+    ogImageAlt: 'SASTRAVA business consulting and AI automation in Tadepalli, Andhra Pradesh',
     description: defaultDescription,
-    keywords: ['business consultant Tadepalli', 'business consulting India', 'business innovator', 'startup incubator India', 'AI and business automation', 'software development India', 'cybersecurity audit and testing', 'SEO and digital marketing'],
+    keywords: ['AI automation Tadepalli', 'AI automation Vijayawada', 'business automation consultant Andhra Pradesh', 'business consultant Tadepalli', 'business consulting India', 'startup incubation India', 'software development India', 'cybersecurity audit and testing', 'SEO and digital marketing'],
   },
   '/about': {
     title: 'About SASTRAVA | Business Consulting & Innovation',
@@ -177,21 +178,25 @@ export const seoRoutes = {
     ],
   },
   '/ai': {
-    title: 'AI Automation Services & ROI Calculator | SASTRAVA India',
+    lastModified: '2026-11-04',
+    title: 'AI Automation Consulting for Businesses | SASTRAVA',
     ogImage: '/images/og/sastrava-ai.png',
     ogImageAlt: 'SASTRAVA AI and workflow automation consulting',
-    pageHeading: 'AI and workflow automation consulting',
-    intro: 'Identify a repetitive workflow or user problem before choosing an AI tool. SASTRAVA helps teams map processes, assess data and risk, define a bounded pilot, and evaluate whether an automation is useful enough to expand.',
-    description: 'Plan AI workflows, CRM automation and GenAI pilots for Indian startups and SMBs. Estimate time and labor value with our free calculator.',
+    pageHeading: 'AI automation consulting for Tadepalli and Vijayawada businesses',
+    intro: 'Start with a costly, repetitive business process—not a tool. SASTRAVA helps local businesses map workflows, review data and risks, set a baseline, and run a bounded AI or automation pilot with clear human ownership.',
+    description: 'Plan a measured AI automation pilot for your business in Tadepalli or Vijayawada. Map workflows, assess risks, and define useful success measures.',
     serviceType: 'AI development and business automation consulting',
     downloads: [downloadTemplates.find(({ id }) => id === 'automation')],
     sections: [
-      { heading: 'Start with the workflow', paragraph: 'Identify repetitive work, decision points, data requirements, and failure costs before selecting an AI or automation approach.', items: ['Workflow discovery and automation opportunity mapping', 'AI assistants and business process integrations', 'Prototype planning and evaluation criteria'] },
+      { heading: 'Find a practical workflow to improve', paragraph: 'Map the steps, handoffs, decision points, data requirements, and cost of errors before selecting an AI or automation approach. Possible areas to assess include lead intake and routing, recurring reports, document handling, and internal knowledge workflows; suitability depends on the business and its systems.', items: ['Workflow discovery and automation opportunity mapping', 'AI assistants and business process integrations', 'Prototype planning and evaluation criteria'] },
+      { heading: 'Measure the pilot before scaling', paragraph: 'Record a baseline and agree what a useful change means before implementation. Depending on the workflow, measures may include handling time, rework, response time, completion rate, or staff review effort. Estimates are not client results or guarantees.', items: ['Define a baseline and a small pilot boundary', 'Keep human review and a fallback path for important decisions', 'Compare observed results with the agreed measures before expanding'] },
       { heading: 'Design for responsible use', paragraph: 'Privacy, security, human review, and fallback behavior are considered as part of the use case and delivery scope.', items: ['Data and risk review for the selected use case', 'A bounded pilot with measurable acceptance criteria', 'Operational handover and improvement recommendations'] },
     ],
     process: ['Map the user problem, process, and data.', 'Validate feasibility and define a bounded pilot.', 'Evaluate the result and agree whether to expand.'],
     faqs: [
-      ['How should a business start an AI project?', 'Define the user problem, data access, privacy and security needs, and a measurable pilot before selecting a model or tool.'],
+      ['How should a local business start an AI automation project?', 'Choose one repetitive process, document its current steps and baseline, review data and security needs, then define a small pilot and success measures before selecting tools.'],
+      ['What business workflows can be considered for automation?', 'Common candidates include lead intake, routine document handling, recurring reports, and internal knowledge retrieval. A workflow should be assessed for data access, error impact, human review, and integration needs before automation.'],
+      ['Does SASTRAVA promise a specific time or cost saving?', 'No. The ROI calculator uses assumptions for planning. Any pilot outcome must be measured against an agreed baseline; savings and business results are not guaranteed.'],
       ['Does every automation need generative AI?', 'No. Rules, integrations, standard software, or machine learning may be more suitable depending on the task.'],
     ],
   },
