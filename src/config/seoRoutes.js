@@ -7,15 +7,15 @@ import { learningDomainGroups, edutechInstagramUrl, allLearningDomains } from '.
 import { researchBlueprints } from './researchBlueprints.js';
 
 const organizationName = 'SASTRAVA';
-const defaultDescription = 'AI automation and business consulting for Tadepalli and Vijayawada, with software, security, marketing, and digital learning support across India.';
+const defaultDescription = 'Business consulting, AI automation & SEO-led digital growth for Tadepalli and Vijayawada. Software, security, and learning support across India.';
 
 export const seoRoutes = {
   '/': {
     lastModified: '2026-11-04',
-    title: 'Business Consultant & AI Automation in Tadepalli | SASTRAVA',
-    ogTitle: 'AI Automation for Local Businesses | SASTRAVA',
+    title: 'Business Consultant, AI & Digital Growth | SASTRAVA',
+    ogTitle: 'Business Consulting, AI Automation & Digital Growth | SASTRAVA',
     ogImage: '/images/sastrava-social-card.png',
-    ogImageAlt: 'SASTRAVA business consulting and AI automation in Tadepalli, Andhra Pradesh',
+    ogImageAlt: 'SASTRAVA business consulting, AI automation, and digital growth in Tadepalli',
     description: defaultDescription,
     keywords: ['AI automation Tadepalli', 'AI automation Vijayawada', 'business automation consultant Andhra Pradesh', 'business consultant Tadepalli', 'business consulting India', 'startup incubation India', 'software development India', 'cybersecurity audit and testing', 'SEO and digital marketing'],
   },

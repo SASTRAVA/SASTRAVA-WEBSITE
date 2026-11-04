@@ -44,17 +44,17 @@ export const Home = () => (
               <span className="h-px w-8 bg-gold-light" /> Strategy · Innovation · Delivery
             </p>
             <h1 className="max-w-3xl font-display text-4xl font-bold leading-[1.08] text-offwhite sm:text-6xl lg:text-[4.4rem]">
-              Make routine business work easier with <span className="bg-[linear-gradient(135deg,#C9A84C_0%,#E6C200_35%,#FFF3B0_58%,#C9A84C_100%)] bg-clip-text text-transparent">AI automation and consulting.</span>
+              Business consulting, AI automation &amp; <span className="bg-[linear-gradient(135deg,#C9A84C_0%,#E6C200_35%,#FFF3B0_58%,#C9A84C_100%)] bg-clip-text text-transparent">digital growth in Tadepalli.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-offwhite/75 md:text-xl">
-              SASTRAVA helps businesses in Tadepalli and Vijayawada find the right workflows to automate, plan a measured pilot, and connect it to practical business goals. Consulting, software, security, marketing, and digital learning support remain available around the wider need.
+              SASTRAVA is a business consultant and incubation partner in Tadepalli, near Vijayawada. We connect practical business strategy with AI automation and SEO-led brand growth, bringing in software, security, and digital learning when they fit your goals.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link to="/ai" className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#E6C200] px-4 text-center font-bold text-navy-950 shadow-glow-gold transition-colors hover:-translate-y-0.5 hover:bg-[#FFF3B0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light sm:w-auto sm:px-6">
-                Explore AI automation <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              <Link to="/services" className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#E6C200] px-4 text-center font-bold text-navy-950 shadow-glow-gold transition-colors hover:-translate-y-0.5 hover:bg-[#FFF3B0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light sm:w-auto sm:px-6">
+                Explore our services <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link to="/contact" className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-peacock-light/30 bg-white/[0.03] px-4 text-center font-semibold text-offwhite transition-colors hover:border-peacock-light/70 hover:bg-peacock-light/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-peacock-light sm:w-auto sm:px-6">
-                Discuss a workflow <ArrowDownRight className="h-5 w-5" aria-hidden="true" />
+                Talk through your next move <ArrowDownRight className="h-5 w-5" aria-hidden="true" />
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/10 pt-6 text-sm text-offwhite/65">
@@ -85,9 +85,9 @@ export const Home = () => (
           <motion.div {...reveal} className="mb-12 grid gap-6 md:grid-cols-[1fr_0.7fr] md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-peacock-light">What we do</p>
-              <h2 className="mt-4 max-w-2xl font-display text-4xl font-bold leading-tight text-offwhite md:text-5xl">Start with AI automation. Add the capabilities your business needs.</h2>
+              <h2 className="mt-4 max-w-2xl font-display text-4xl font-bold leading-tight text-offwhite md:text-5xl">Consulting, automation and digital growth, shaped around your goals.</h2>
             </div>
-            <p className="max-w-xl leading-relaxed text-offwhite/65 md:justify-self-end">We begin with the process, people, data, and cost of errors—not a tool pitch. A bounded pilot and agreed measures help decide whether automation is useful before expanding it.</p>
+            <p className="max-w-xl leading-relaxed text-offwhite/65 md:justify-self-end">Clarify the business challenge, improve the way work gets done, and build visibility with a practical mix of strategy, AI automation and SEO-led marketing.</p>
           </motion.div>
 
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
