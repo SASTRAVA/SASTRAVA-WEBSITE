@@ -47,7 +47,7 @@ test('Google Search Console ownership file is served from the site root', async 
 
 test('homepage browser tab title identifies SASTRAVA as a business consultant', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
-  await expect(page).toHaveTitle(/Business Consultant & SEO Agency in Tadepalli \| SASTRAVA/);
+  await expect(page).toHaveTitle(/Business Consultant, AI & Digital Growth \| SASTRAVA/);
 });
 
 test('static service and insights pages expose the verified Google Maps listing and downloadable resources', async ({ request }) => {
