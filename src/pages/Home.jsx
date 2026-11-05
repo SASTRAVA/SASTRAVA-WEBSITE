@@ -47,7 +47,7 @@ export const Home = () => (
               Business consulting, AI automation &amp; <span className="bg-[linear-gradient(135deg,#C9A84C_0%,#E6C200_35%,#FFF3B0_58%,#C9A84C_100%)] bg-clip-text text-transparent">digital growth in Tadepalli.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-offwhite/75 md:text-xl">
-              SASTRAVA is a business consultant and incubation partner in Tadepalli, near Vijayawada. We connect practical business strategy with AI automation and SEO-led brand growth, bringing in software, security, and digital learning when they fit your goals.
+              SASTRAVA helps businesses and institutions turn complex challenges into practical progress through consulting, technology, cybersecurity, marketing, and digital learning. Based in Tadepalli, we bring strategy and delivery together around your goals.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link to="/services" className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#E6C200] px-4 text-center font-bold text-navy-950 shadow-glow-gold transition-colors hover:-translate-y-0.5 hover:bg-[#FFF3B0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light sm:w-auto sm:px-6">

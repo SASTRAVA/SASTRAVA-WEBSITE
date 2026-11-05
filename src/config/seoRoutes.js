@@ -7,7 +7,7 @@ import { learningDomainGroups, edutechInstagramUrl, allLearningDomains } from '.
 import { researchBlueprints } from './researchBlueprints.js';
 
 const organizationName = 'SASTRAVA';
-const defaultDescription = 'Business consulting, AI automation & SEO-led digital growth for Tadepalli and Vijayawada. Software, security, and learning support across India.';
+const defaultDescription = 'SASTRAVA helps businesses and institutions with consulting, software, AI automation, cybersecurity, digital marketing, and learning in Tadepalli and across India.';
 
 export const seoRoutes = {
   '/': {
