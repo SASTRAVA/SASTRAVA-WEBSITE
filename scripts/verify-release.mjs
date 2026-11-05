@@ -4,6 +4,7 @@ const requiredFiles = [
   'vercel.json',
   'public/robots.txt',
   'public/llms.txt',
+  'public/indexnow-key.txt',
   'public/sitemap.xml',
   'public/.well-known/security.txt',
   'public/404.html',
@@ -42,6 +43,13 @@ const publicRoutes = [
   '/open-source', '/achievements', '/cybersecurity', '/cybersecurity/penetration-testing',
   '/cybersecurity/security-audits', '/ai', '/ai/genai', '/digital-marketing', '/digital-marketing/seo',
   '/tools/seo-aeo-checker', '/tools/ai-roi-calculator', '/tools/security-checklist',
+];
+const standaloneSitemapRoutes = [
+  '/portfolios/01_A_Geetha_Krishna_Sai.html',
+  '/portfolios/02_K_Jaya_Surya_Krishna.html',
+  '/portfolios/03_Y_Suhas_Raj.html',
+  '/portfolios/05_P_Prasanna_Siri.html',
+  '/portfolios/06_S_Neeraj_Kumar.html',
 ];
 const fail = (message) => {
   console.error(`Release verification failed: ${message}`);
@@ -109,8 +117,14 @@ const sitemapRoutes = new Set([...sitemap.matchAll(/<loc>https:\/\/sastrava\.com
 for (const route of publicRoutes) {
   if (!sitemapRoutes.has(route)) fail(`sitemap missing ${route}`);
 }
+for (const route of standaloneSitemapRoutes) {
+  if (!sitemapRoutes.has(route)) fail(`sitemap missing standalone team profile ${route}`);
+  const profile = readFileSync(`public${route}`, 'utf8');
+  if (!profile.includes(`rel="canonical" href="https://sastrava.com${route}"`)) fail(`team profile canonical missing or invalid for ${route}`);
+  if (!profile.includes('application/ld+json') || !profile.includes('"@type":"ProfilePage"')) fail(`team profile structured data missing for ${route}`);
+}
 for (const route of sitemapRoutes) {
-  if (!publicRoutes.includes(route)) fail(`sitemap contains non-public or unknown route ${route}`);
+  if (!publicRoutes.includes(route) && !standaloneSitemapRoutes.includes(route)) fail(`sitemap contains non-public or unknown route ${route}`);
 }
 if (sitemapRoutes.has('/courses')) fail('sitemap must not advertise the hidden courses page');
 if ([...sitemapRoutes].some((route) => route.startsWith('/services-hub'))) fail('sitemap must not advertise legacy service hub URLs');

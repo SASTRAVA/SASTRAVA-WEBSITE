@@ -119,13 +119,25 @@ const previousLastmodByUrl = new Map(
     .map(([, url, lastmod]) => [url, lastmod]),
 );
 const sitemapLastmod = new Date().toISOString().slice(0, 10);
-const sitemapUrls = Object.entries(seoRoutes)
-  .filter(([, entry]) => !entry.noindex)
-  .map(([route, entry]) => {
-    const url = `https://sastrava.com${route === '/' ? '/' : route}`;
-    const lastmod = entry.lastModified ?? previousLastmodByUrl.get(url) ?? sitemapLastmod;
-    return `  <url><loc>${xmlEscape(url)}</loc><lastmod>${lastmod}</lastmod></url>`;
-  })
+const supplementalSitemapEntries = [
+  ['/portfolios/01_A_Geetha_Krishna_Sai.html', '2026-11-05'],
+  ['/portfolios/02_K_Jaya_Surya_Krishna.html', '2026-11-05'],
+  ['/portfolios/03_Y_Suhas_Raj.html', '2026-11-05'],
+  ['/portfolios/05_P_Prasanna_Siri.html', '2026-11-05'],
+  ['/portfolios/06_S_Neeraj_Kumar.html', '2026-11-05'],
+];
+const sitemapEntries = [
+  ...Object.entries(seoRoutes)
+    .filter(([, entry]) => !entry.noindex)
+    .map(([route, entry]) => {
+      const url = `https://sastrava.com${route === '/' ? '/' : route}`;
+      const lastmod = entry.lastModified ?? previousLastmodByUrl.get(url) ?? sitemapLastmod;
+      return [url, lastmod];
+    }),
+  ...supplementalSitemapEntries.map(([route, lastmod]) => [`https://sastrava.com${route}`, lastmod]),
+];
+const sitemapUrls = sitemapEntries
+  .map(([url, lastmod]) => `  <url><loc>${xmlEscape(url)}</loc><lastmod>${lastmod}</lastmod></url>`)
   .join('\n');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;
 await writeFile(resolve(outputDirectory, 'sitemap.xml'), sitemap);
