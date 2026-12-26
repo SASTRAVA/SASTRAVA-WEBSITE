@@ -1,63 +1,15 @@
 {
-  "redirects": [
-    { "source": "/services-hub/learn", "destination": "/learn", "statusCode": 301 },
-    { "source": "/services-hub/build", "destination": "/build", "statusCode": 301 },
-    { "source": "/services-hub/grow", "destination": "/grow", "statusCode": 301 },
-    { "source": "/services-hub/secure", "destination": "/cybersecurity", "statusCode": 301 },
-    { "source": "/services-hub/ai", "destination": "/ai", "statusCode": 301 },
-    { "source": "/services-hub/cybersecurity", "destination": "/cybersecurity", "statusCode": 301 },
-    { "source": "/services-hub/digital-marketing", "destination": "/digital-marketing", "statusCode": 301 },
-    { "source": "/services-hub", "destination": "/services", "statusCode": 301 },
-    { "source": "/insights", "destination": "/blog", "statusCode": 301 }
-  ],
-  "rewrites": [
-    { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/domains", "destination": "/domains/index.html" },
-    { "source": "/services", "destination": "/services/index.html" },
-    { "source": "/learn", "destination": "/learn/index.html" },
-    { "source": "/build", "destination": "/build/index.html" },
-    { "source": "/grow", "destination": "/grow/index.html" },
-    { "source": "/secure", "destination": "/secure/index.html" },
-    { "source": "/courses", "destination": "/courses/index.html" },
-    { "source": "/portfolio", "destination": "/portfolio/index.html" },
-    { "source": "/blog", "destination": "/blog/index.html" },
-    { "source": "/careers", "destination": "/careers/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/privacy", "destination": "/privacy/index.html" },
-    { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/security", "destination": "/security/index.html" },
-    { "source": "/faq", "destination": "/faq/index.html" },
-    { "source": "/support", "destination": "/support/index.html" },
-    { "source": "/login", "destination": "/login/index.html" },
-    { "source": "/login/:role", "destination": "/login/index.html" },
-    { "source": "/student-dashboard", "destination": "/student-dashboard/index.html" },
-    { "source": "/success-stories", "destination": "/success-stories/index.html" },
-    { "source": "/case-studies", "destination": "/case-studies/index.html" },
-    { "source": "/research", "destination": "/research/index.html" },
-    { "source": "/publications", "destination": "/publications/index.html" },
-    { "source": "/open-source", "destination": "/open-source/index.html" },
-    { "source": "/achievements", "destination": "/achievements/index.html" },
-    { "source": "/cybersecurity", "destination": "/cybersecurity/index.html" },
-    { "source": "/cybersecurity/penetration-testing", "destination": "/cybersecurity/penetration-testing/index.html" },
-    { "source": "/cybersecurity/security-audits", "destination": "/cybersecurity/security-audits/index.html" },
-    { "source": "/ai", "destination": "/ai/index.html" },
-    { "source": "/ai/genai", "destination": "/ai/genai/index.html" },
-    { "source": "/digital-marketing", "destination": "/digital-marketing/index.html" },
-    { "source": "/digital-marketing/seo", "destination": "/digital-marketing/seo/index.html" },
-    { "source": "/tools/seo-aeo-checker", "destination": "/tools/seo-aeo-checker/index.html" },
-    { "source": "/tools/ai-roi-calculator", "destination": "/tools/ai-roi-calculator/index.html" },
-    { "source": "/tools/security-checklist", "destination": "/tools/security-checklist/index.html" }
-  ],
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net; upgrade-insecure-requests; report-uri /api/csp-report" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
-        { "key": "X-Frame-Options", "value": "DENY" }
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
   ]

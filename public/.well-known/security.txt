@@ -1,6 +1,0 @@
-Contact: mailto:neeraj@sastrava.com
-Contact: mailto:siri@sastrava.com
-Expires: 2027-10-23T23:59:59.000Z
-Preferred-Languages: en
-Policy: https://sastrava.com/security
-Canonical: https://sastrava.com/.well-known/security.txt
