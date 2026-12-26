@@ -73,7 +73,7 @@ export function HomeContent() {
           <p>{BRAND_TAGLINE}</p>
           <div className="home-brand__actions">
             <Link className="home-button home-button--primary" href="/services">Explore Services <ArrowRight size={17} /></Link>
-            <Link className="home-button home-button--outline" href="/contact"><Mail size={16} /> Contact Us</Link>
+            <Link className="home-button home-button--outline" href="/start"><Mail size={16} /> Discuss Your Project</Link>
           </div>
         </div>
       </section>

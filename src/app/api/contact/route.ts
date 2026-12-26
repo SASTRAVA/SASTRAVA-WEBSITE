@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { Pool } from "pg";
 import type { NextRequest } from "next/server";
 import { contactSchema } from "@/lib/validation";
+import { enquiryWithAttribution } from "@/lib/campaign-attribution";
 
 let pool: Pool | undefined;
 const windows = new Map<string, number[]>();
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
     await pool.query(
       `INSERT INTO public.contact_leads (id, first_name, last_name, email, phone, company, message, source_page, privacy_consent_at, submitted_at)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,now(),now())`,
-      [id, firstName, rest.join(" ") || "", input.email.toLowerCase(), input.phone || null, input.organization || null, input.description, input.serviceOfInterest || "/contact"],
+      [id, firstName, rest.join(" ") || "", input.email.toLowerCase(), input.phone || null, input.organization || null, enquiryWithAttribution(input.description, input.attribution), input.serviceOfInterest || "/contact"],
     );
     return Response.json({ ok: true, enquiryId: id, message: "Your enquiry has been received." }, { status: 201 });
   } catch {

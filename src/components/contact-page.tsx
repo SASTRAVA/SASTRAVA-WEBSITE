@@ -1,8 +1,9 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { getContactPageContent, hasLegacyContactStorage } from "@/lib/public-page-content";
+import type { Attribution } from "@/lib/campaign-attribution";
 
-export async function ContactPage({ initialService = "" }: { initialService?: string }) {
+export async function ContactPage({ initialService = "", attribution = {} }: { initialService?: string; attribution?: Attribution }) {
   const { previewMode, services, settings } = await getContactPageContent();
   const selectedService = services.find((service) => service.name.toLowerCase() === initialService.trim().toLowerCase());
   const email = settings.get("company_email") || process.env.NEXT_PUBLIC_COMPANY_EMAIL || "neeraj@sastrava.com";
@@ -20,7 +21,7 @@ export async function ContactPage({ initialService = "" }: { initialService?: st
             <div className="contact-item"><MapPin size={18} /><span>{address || "Address to be provided"}</span></div>
           </div>
         </div>
-        <ContactForm services={services} initialService={selectedService?.name ?? ""} previewMode={contactInactive} />
+        <ContactForm services={services} initialService={selectedService?.name ?? ""} previewMode={contactInactive} attribution={attribution} />
       </div></section>
     </>
   );

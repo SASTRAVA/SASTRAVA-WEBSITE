@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { attributionSchema } from "./campaign-attribution";
 
 const optionalText = (max: number) =>
   z.string().trim().max(max).optional().or(z.literal(""));
@@ -13,6 +14,7 @@ export const profileSchema = z.object({
 });
 
 export const contactSchema = z.object({
+  attribution: attributionSchema.optional(),
   name: z.string().trim().min(2).max(100),
   email: z.email().max(254),
   phone: optionalText(30),

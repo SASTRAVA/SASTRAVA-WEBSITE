@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <h2 style={{ fontSize: "1.45rem", marginTop: 32 }}>Who can access it?</h2>
         <p>Profile details, service interests, and enquiry information are available to authorized SASTRAVA administrators for follow-up and service management. Other clients cannot access your profile or records.</p>
         <h2 style={{ fontSize: "1.45rem", marginTop: 32 }}>What is collected?</h2>
-        <p>Information may include your verified email and basic Google profile details, profile fields you choose to provide, the service you select, the content of enquiries, and timestamps needed to manage your request.</p>
+        <p>Information may include your verified email and basic Google profile details, profile fields you choose to provide, the service you select, the content of enquiries, and timestamps needed to manage your request. If you arrive through a tagged campaign link, its campaign source, medium, name and content labels may be stored with your enquiry to understand how you found us.</p>
         <h2 style={{ fontSize: "1.45rem", marginTop: 32 }}>Your choices</h2>
         <p>Consent is requested before profile details are shared for account follow-up, before a service interest is recorded, and before an enquiry is submitted. Contact <a href="mailto:neeraj@sastrava.com">neeraj@sastrava.com</a> to ask about your data.</p>
       </article>

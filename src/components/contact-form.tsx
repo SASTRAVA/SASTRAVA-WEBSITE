@@ -2,10 +2,11 @@
 
 import { FormEvent, useState } from "react";
 import { trackLead } from "@/components/analytics-consent";
+import type { Attribution } from "@/lib/campaign-attribution";
 
 type ContactService = { id: string; name: string; slug: string };
 
-export function ContactForm({ services, initialService = "", previewMode = false }: { services: ContactService[]; initialService?: string; previewMode?: boolean }) {
+export function ContactForm({ services, initialService = "", previewMode = false, attribution = {} }: { services: ContactService[]; initialService?: string; previewMode?: boolean; attribution?: Attribution }) {
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -15,7 +16,7 @@ export function ContactForm({ services, initialService = "", previewMode = false
     setSubmitting(true);
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
-    const payload = { ...Object.fromEntries(form.entries()), consent: form.get("consent") === "on" };
+    const payload = { ...Object.fromEntries(form.entries()), attribution, consent: form.get("consent") === "on" };
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -52,7 +53,7 @@ export function ContactForm({ services, initialService = "", previewMode = false
         </div>
         <div className="field field-full"><label htmlFor="contact-description">How can we help?</label><textarea id="contact-description" name="description" required minLength={10} maxLength={5000} /></div>
         <div className="field field-full"><label htmlFor="contact-preference">Preferred contact method</label><select id="contact-preference" name="preferredContact"><option value="email">Email</option><option value="phone">Phone</option></select></div>
-        <label className="consent-row field-full"><input type="checkbox" name="consent" required /><span>I agree that SASTRAVA may use the details I provide to respond to this enquiry. This information will be shared with authorized administrators for follow-up. See our <a className="card-link" href="/privacy">privacy notice</a>.</span></label>
+        <label className="consent-row field-full"><input type="checkbox" name="consent" required /><span>I agree that SASTRAVA may use the details I provide to respond to this enquiry and record any campaign labels for attribution. This information is shared with authorized administrators for follow-up. See our <a className="card-link" href="/privacy">privacy notice</a>.</span></label>
         <div className="field field-full"><button className="button button-primary" disabled={submitting}>{submitting ? "Sending…" : "Submit enquiry"}</button></div>
       </fieldset>
     </form>

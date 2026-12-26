@@ -6,6 +6,7 @@ import { createAdminNotifications } from "@/lib/admin-notifications";
 import { ApiError, apiErrorResponse, assertSameOrigin, enforceRateLimit, readJson } from "@/lib/api";
 import { prisma } from "@/lib/db";
 import { contactSchema } from "@/lib/validation";
+import { enquiryWithAttribution } from "@/lib/campaign-attribution";
 
 export async function POST(request: NextRequest) {
   try {
@@ -37,7 +38,7 @@ export async function POST(request: NextRequest) {
           phone: signedInClient?.profile?.phone ?? (input.phone || null),
           organization: signedInClient?.profile?.organization ?? (input.organization || null),
           serviceOfInterest: serviceName || null,
-          description: input.description,
+          description: enquiryWithAttribution(input.description, input.attribution),
           preferredContact: input.preferredContact,
           privacyConsentAt: new Date(),
         },
