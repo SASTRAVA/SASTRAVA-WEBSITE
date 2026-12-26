@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BrandMark } from "@/components/brand-mark";
 import { Instagram } from "lucide-react";
 import { socialProfiles } from "@/lib/social";
 
@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="container footer-grid">
         <div>
           <Link className="wordmark footer-wordmark" href="/">
-            <span className="brand-mark" aria-hidden="true"><Image src="/sastrava-mark.webp" alt="" width={34} height={34} /></span><span>SASTRAVA</span>
+            <BrandMark /><span>SASTRAVA</span>
           </Link>
           <p>Learning, technology, growth, and creative services for what comes next.</p>
           <nav className="footer-socials" aria-label="SASTRAVA social profiles">

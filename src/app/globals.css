@@ -55,9 +55,8 @@ p { color: var(--muted); margin: 0 0 1rem; }
 .site-header { background: rgba(251,252,250,.94); border-bottom: 1px solid rgba(226,232,228,.8); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); }
 .header-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .wordmark { display: inline-flex; align-items: center; gap: 11px; font-family: "Segoe UI", Arial, sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: .09em; }
-.brand-mark { width: 34px; height: 34px; border-radius: 11px 11px 11px 3px; display: inline-grid; place-items: center; background: var(--teal); color: white; font-size: 1.05rem; letter-spacing: 0; }
-.brand-mark { overflow: hidden; background: white; }
-.brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+.brand-mark { width: 44px; height: 48px; padding: 4px 5px; flex: 0 0 auto; border-radius: 10px; display: inline-grid; place-items: center; background: #fff; border: 1px solid #e1e9e5; letter-spacing: 0; }
+.brand-mark img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
 .primary-nav, .header-actions { display: flex; align-items: center; gap: 28px; }
 .primary-nav a, .text-link { font-size: .9rem; color: #47585a; font-weight: 600; }
 .primary-nav a:hover, .text-link:hover { color: var(--teal); }
@@ -162,6 +161,7 @@ p { color: var(--muted); margin: 0 0 1rem; }
 .site-footer { margin-top: 40px; background: #122a2c; color: white; padding: 64px 0 20px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr .7fr 1fr; gap: 60px; }
 .footer-wordmark { margin-bottom: 15px; }
+.site-footer .footer-wordmark > span:not(.brand-mark) { color: #fff; font-size: 1rem; }
 .site-footer p, .site-footer a, .site-footer span { color: rgba(255,255,255,.68); font-size: .9rem; }
 .site-footer a:hover { color: white; }
 .footer-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }

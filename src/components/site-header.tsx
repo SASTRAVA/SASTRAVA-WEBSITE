@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BrandMark } from "@/components/brand-mark";
 import { SignOutButton } from "@/components/sign-out-button";
 import { getPublicPageSession } from "@/lib/public-page-session";
 
@@ -20,7 +20,7 @@ export async function SiteHeader() {
       <header className="site-header">
         <div className="container header-inner">
           <Link className="wordmark" href="/" aria-label="SASTRAVA home">
-            <span className="brand-mark" aria-hidden="true"><Image src="/sastrava-mark.webp" alt="" width={34} height={34} /></span>
+            <BrandMark />
             <span>SASTRAVA</span>
           </Link>
           <nav className="primary-nav" aria-label="Main navigation">
