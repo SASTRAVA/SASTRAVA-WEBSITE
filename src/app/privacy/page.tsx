@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy Notice" };
+export const metadata: Metadata = pageMetadata("/privacy", "Privacy Notice | SASTRAVA", "Learn how SASTRAVA handles enquiry and profile information and how to contact us about your data.");
 
 export default function PrivacyPage() {
   return (

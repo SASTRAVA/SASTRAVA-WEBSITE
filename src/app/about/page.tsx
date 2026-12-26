@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, Lightbulb, ShieldCheck } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "About Us" };
+export const metadata: Metadata = pageMetadata("/about", "About SASTRAVA | Business & Technology", "Meet SASTRAVA, a Tadepalli business consulting and technology services practice supporting founders, businesses and institutions.");
 
 export default function AboutPage() {
   return (

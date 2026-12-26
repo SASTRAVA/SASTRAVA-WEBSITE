@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ServiceCard } from "@/components/service-card";
 import { getPublicServiceList } from "@/lib/public-page-content";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = pageMetadata("/services", "Business & Technology Services | SASTRAVA", "Explore SASTRAVA cybersecurity, software development, digital marketing, content, media and digital learning services in Tadepalli.");
 
 export default async function ServicesPage() {
   const { services } = await getPublicServiceList();

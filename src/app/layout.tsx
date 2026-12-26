@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { AnalyticsConsent } from "@/components/analytics-consent";
+import { gaMeasurementId } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     default: "SASTRAVA | Learning, Technology & Creative Services",
     template: "%s | SASTRAVA",
   },
-  description: "Explore SASTRAVA services in learning, digital marketing, software development, and content & media.",
+  description: "SASTRAVA provides business consulting, AI automation, software, cybersecurity, digital marketing and learning services from Tadepalli, India.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">Skip to content</a>
         <main id="main">{children}</main>
         <SiteFooter />
-        <AnalyticsConsent measurementId={process.env.VITE_GA_MEASUREMENT_ID} />
+        <AnalyticsConsent measurementId={gaMeasurementId} />
       </body>
     </html>
   );

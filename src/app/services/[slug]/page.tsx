@@ -6,13 +6,14 @@ import { parseFaqs, parseStringList } from "@/lib/service-format";
 import { ServiceInterestAction } from "@/components/service-interest-action";
 import { getPublicService } from "@/lib/public-page-content";
 import { getPublicPageSession } from "@/lib/public-page-session";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const { service } = await getPublicService(slug);
-  return { title: service?.name ?? "Service", description: service?.summary };
+  return service ? pageMetadata(`/services/${slug}`, `${service.name} | SASTRAVA`, service.summary) : { title: "Service not found" };
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {

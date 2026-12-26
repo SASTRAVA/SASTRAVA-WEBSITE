@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { trackLead } from "@/components/analytics-consent";
 
 type ContactService = { id: string; name: string; slug: string };
 
@@ -23,6 +24,7 @@ export function ContactForm({ services, initialService = "", previewMode = false
       });
       const result = await response.json() as { message?: string; error?: string; enquiryId?: string };
       if (!response.ok) throw new Error(result.error ?? "Your enquiry could not be submitted.");
+      trackLead();
       formElement.reset();
       setMessage({ type: "success", text: `${result.message} Reference: ${result.enquiryId}` });
     } catch (error) {
