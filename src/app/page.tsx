@@ -6,12 +6,13 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import { socialProfiles } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = pageMetadata("/", "Business Consultant, AI & Digital Growth | SASTRAVA", "SASTRAVA helps businesses in Tadepalli and across India with consulting, AI automation, software, cybersecurity, digital marketing and learning.");
+export const metadata: Metadata = pageMetadata("/", "Business Consultant in Tadepalli | SASTRAVA", "SASTRAVA is a business consultant in Tadepalli, India, offering AI automation, software development, cybersecurity, digital marketing and digital learning.");
 
 export default function HomePage() {
   const organizationData = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
     name: "SASTRAVA",
     slogan: "Applied Knowledge & Transformation",
     url: siteUrl,
@@ -21,9 +22,18 @@ export default function HomePage() {
     telephone: "+91 7981576083",
     address: { "@type": "PostalAddress", addressLocality: "Tadepalli", addressRegion: "Andhra Pradesh", addressCountry: "IN", postalCode: "522501" },
   };
+  const websiteData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: "SASTRAVA",
+    url: siteUrl,
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }} />
       <HomeExperience><HomeContent /></HomeExperience>
       <section className="section"><div className="container"><h2>Explore SASTRAVA services</h2><p>Business and technology support for founders, organizations and institutions.</p><ul className="detail-list">{[
         ["/services/cybersecurity", "Cybersecurity audits and authorized testing"],

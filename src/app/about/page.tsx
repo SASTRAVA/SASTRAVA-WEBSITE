@@ -10,7 +10,7 @@ export default function AboutPage() {
   return (
     <>
       <section className="page-hero">
-        <div className="container"><span className="eyebrow">About SASTRAVA</span><h1>Building useful things, together.</h1><p>SASTRAVA connects learning, digital marketing, software development, and content & media through a thoughtful, collaborative approach.</p></div>
+        <div className="container"><span className="eyebrow">About SASTRAVA</span><h1>Building useful things, together.</h1><p>SASTRAVA is a business consulting and technology services practice in Tadepalli, Andhra Pradesh. We support businesses, founders and institutions with software, AI automation, cybersecurity, digital marketing, content and digital learning.</p></div>
       </section>
       <section className="section">
         <div className="container intro-grid">
