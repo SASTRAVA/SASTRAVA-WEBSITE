@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HomeContent } from "@/components/home/HomeContent";
 import { HomeExperience } from "@/components/home/HomeExperience";
 import { pageMetadata, siteUrl } from "@/lib/seo";
+import { socialProfiles } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/", "Business Consultant, AI & Digital Growth | SASTRAVA", "SASTRAVA helps businesses in Tadepalli and across India with consulting, AI automation, software, cybersecurity, digital marketing and learning.");
@@ -14,6 +15,7 @@ export default function HomePage() {
     name: "SASTRAVA",
     slogan: "Applied Knowledge & Transformation",
     url: siteUrl,
+    sameAs: Object.values(socialProfiles),
     logo: `${siteUrl}/home/05-sastrava-logo.png`,
     email: "neeraj@sastrava.com",
     telephone: "+91 7981576083",

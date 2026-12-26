@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { socialProfiles } from "@/lib/social";
 
 export function SiteFooter() {
   const email = process.env.NEXT_PUBLIC_COMPANY_EMAIL || "neeraj@sastrava.com";
@@ -14,6 +15,10 @@ export function SiteFooter() {
             <span className="brand-mark" aria-hidden="true"><Image src="/sastrava-mark.webp" alt="" width={34} height={34} /></span><span>SASTRAVA</span>
           </Link>
           <p>Learning, technology, growth, and creative services for what comes next.</p>
+          <nav aria-label="SASTRAVA social profiles">
+            <a href={socialProfiles.instagram}>Instagram</a>
+            <a href={socialProfiles.linkedin}>LinkedIn</a>
+          </nav>
         </div>
         <div>
           <h2 className="footer-heading">Explore</h2>
